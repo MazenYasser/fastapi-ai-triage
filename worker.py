@@ -16,9 +16,12 @@ def run_worker(redis_client: redis.Redis):
         if run_id:
             run_id = run_id[1].decode("utf-8")
             with Session(engine) as db:
-                run_obj = db.query(Run).filter(Run.id == run_id).first()
+                run_obj = (
+                    db.query(Run).filter(Run.id == run_id).with_for_update().first()
+                )
                 if not run_obj:
-                    raise ValueError(f"Run with ID {run_id} not found")
+                    print(f"[WARN] Run with ID {run_id} not found")
+                    continue
                 process_run(run_obj, db)
 
 
