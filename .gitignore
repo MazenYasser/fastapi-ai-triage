@@ -1,0 +1,28 @@
+# Python-generated files
+__pycache__/
+*.py[oc]
+build/
+dist/
+wheels/
+*.egg-info
+
+# Virtual environments
+.venv
+.env
+
+# Database
+db.sqlite3
+
+# Lock file
+uv.lock
+
+# Markdown notes (keep README.md)
+CLAUDE.md
+PLAN_SUMMARY.md
+PROMPT_GUIDE.md
+SESSION_NOTES.md
+tickets/IDEMPOTENCY.md
+tickets/FILTERING.md
+tickets/DOCKER.md
+tickets/RETRIES.md
+tickets/POSTGRES.md
